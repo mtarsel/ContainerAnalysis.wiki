@@ -8,17 +8,30 @@ Since IBM Cloud Private's (ICP) inception, Applications have been created which 
 
 ## Project Methodology
 
-Running the get-image-info.py in debug mode, the following will happen:
+Each Application contains Images and each Image contains Tags called containers.
 
-1. Python script is started with Helm index chart as the only argument 
+Application's are objects called an App stored in objects/image.py. These are also sometimes called main_images since it contains sub_images.
+
+Images are objects referred to as image_obj or sub_images, since each Image is associated with an Application. An Application typically has many Images.
+
+To crawl dockerhub, a Hub object is created to handle the authentication tokens and packet headers in order to authenticate against hub.docker.com. See objects/hub.py for more information.
+
+### Execution of get-image-info.py
+Once starting get-image-info.py, the following will happen:
+
+1. Python script is started and the Helm index chart is downloaded 
 2. Parse Application names from index.yaml
 3. Locate link to Application's tarball
 4. Download tarball of Application
 5. Extract values.yaml and Chart.yaml
-6. Parse values.yaml for images needed by Application
-7. Parse values.yaml for image repos and image versions (tags).
-8. Crawl dockerhub using images, repos, and tags information
-9. Output Application name, images, tags, and list of supported architectures to CSV
+6. Move values.yaml into Applications/{app-name}/values.yaml
+7. Parse values.yaml for images needed by Application
+8. Parse values.yaml for image repos and image versions (tags)
+9. Parse Chart.yaml for keywords specified by the Application
+10. Crawl dockerhub using images, repos, and tags information
+11. Output Application name, images, tags, and list of supported architectures to CSV
+
+If debug mode is specified, a file called generated_input.yaml will be created. This file contains details about each Application and it's respective Images.
 
 ## Development Needed
 
