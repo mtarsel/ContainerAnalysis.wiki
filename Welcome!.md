@@ -10,13 +10,13 @@ Since IBM Cloud Private's (ICP) inception, Applications have been created which 
 
 Each Application contains Images and each Image contains Tags called containers.
 
-Application's are objects called an App stored in objects/image.py. These are also sometimes called main_images since it contains sub_images.
+Application's are objects called an App stored in [objects/image.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/objects/image.py). These are also sometimes called main_images since it contains sub_images.
 
 Images are objects referred to as image_obj or sub_images, since each Image is associated with an Application. An Application typically has many Images.
 
-To crawl dockerhub, a Hub object is created to handle the authentication tokens and packet headers in order to authenticate against hub.docker.com. See objects/hub.py for more information.
+To crawl dockerhub, a Hub object is created to handle the authentication tokens and packet headers in order to authenticate against hub.docker.com. See [objects/hub.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/objects/hub.py) for more information.
 
-### Execution of get-image-info.py
+### Execution of [get-image-info.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/get-image-info.py)
 Once starting get-image-info.py, the following will happen:
 
 1. Python script is started and the Helm index chart is downloaded 
