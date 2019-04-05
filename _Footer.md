@@ -1,0 +1,1 @@
+Please read the [Contributing guide](https://github.com/mtarsel/ContainerAnalysis/blob/master/docs/CONTRIBUTING.md)
