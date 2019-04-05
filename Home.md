@@ -29,7 +29,7 @@ Once starting get-image-info.py, the following will happen:
 8. Parse values.yaml for image repos and image versions (tags)
 9. Parse Chart.yaml for keywords specified by the Application
 10. Crawl dockerhub using images, repos, and tags information
-11. Output Application name, images, tags, and list of supported architectures to CSV
+11. Output Application name, architectures from keywords, images, and each containers supported architecture into a CSV
 
 If debug mode is specified, a file called generated_input.yaml will be created. This file contains details about each Application and it's respective Images.
 
@@ -38,7 +38,6 @@ If debug mode is specified, a file called generated_input.yaml will be created. 
 - Ensure project is Python 3 enabled
 - Enable support for other Docker repositories besides dockerhub.com
 - Gather more information about containers for cross-validation:
-	- Utilize 'keywords' associated with Applications
 	- Crawl git repos parsing READMEs
 - Host this project
 - Change the output from CSV to a more interactive GUI
