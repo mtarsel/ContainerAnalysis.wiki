@@ -36,6 +36,7 @@ If debug mode is specified, a file called generated_input.yaml will be created. 
 ## Development Needed
 
 - Ensure project is Python 3 enabled
+- Create test cases
 - Enable support for other Docker repositories besides dockerhub.com
 - Gather more information about containers for cross-validation:
 	- Crawl git repos parsing READMEs
