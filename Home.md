@@ -33,14 +33,3 @@ Once starting get-image-info.py, the following will happen:
 
 If debug mode is specified, a file called generated_input.yaml will be created. This file contains details about each Application and it's respective Images.
 
-## Development Needed
-
-- Ensure project is Python 3 enabled
-- Create test cases
-- Enable support for other Docker repositories besides dockerhub.com
-- Gather more information about containers for cross-validation:
-	- Crawl git repos parsing READMEs
-- Host this project
-- Change the output from CSV to a more interactive GUI
-- Create a Wiki or some other type of in-depth documentation
-
