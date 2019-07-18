@@ -10,26 +10,32 @@ Since IBM Cloud Private's (ICP) inception, Applications have been created which 
 
 Each Application contains Images and each Image contains Tags called containers.
 
-Application's are objects called an App stored in [objects/image.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/objects/image.py). These are also sometimes called main_images since it contains sub_images.
+Application's are objects called an App stored in [objects/image.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/objects/image.py). 
 
-Images are objects referred to as image_obj or sub_images, since each Image is associated with an Application. An Application typically has many Images.
+Images are objects referred to as image_obj, since each Image is associated with an Application. An Application typically has many Images.
 
 To crawl dockerhub, a Hub object is created to handle the authentication tokens and packet headers in order to authenticate against hub.docker.com. See [objects/hub.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/objects/hub.py) for more information.
 
 ### Execution of [get-image-info.py](https://github.com/mtarsel/ContainerAnalysis/blob/master/get-image-info.py)
-Once starting get-image-info.py, the following will happen:
+Once executing ```python3 get-image-info.py user.yaml```, the following will happen:
 
-1. Python script is started and the Helm index chart is downloaded 
-2. Parse Application names from index.yaml
-3. Locate link to Application's tarball
-4. Download tarball of Application
-5. Extract values.yaml and Chart.yaml
-6. Move values.yaml into Applications/{app-name}/values.yaml
-7. Parse values.yaml for images needed by Application
-8. Parse values.yaml for image repos and image versions (tags)
-9. Parse Chart.yaml for keywords specified by the Application
-10. Crawl dockerhub using images, repos, and tags information
-11. Output Application name, architectures from keywords, images, and each containers supported architecture into a CSV
+1. Helm index chart is downloaded, unless ```--index``` is given
+2. Get hub list and creds from user.yaml
+3. Initialize Application object with (name, base_url, keywords) from index.yaml
+4. Setup file output
+5. Get Product name for App from first line of App's README.md
+6. Get the keywords for the App. If ```---debug``` is given, download Chart.yaml
+7. Download values.yaml and save in Applications/{app_name}/values.yaml
+8. Parse repos, images, tags from values.yaml. Image object is initialized.
+9. Crawl dockerhub
+10. Output to csv in archives/ with date.
 
-If debug mode is specified, a file called generated_input.yaml will be created. This file contains details about each Application and it's respective Images.
+
+### More info about command line options
+
+If debug mode is specified, a file called generated_input.yaml will be created. This file contains details about each Application and it's respective Images. In addition to this file, Chart.yaml will also be downloaded and saved to the Applications/ for each app. If debug mode is not specified, keywords are taken from the index.yaml and Chart.yaml is not downloaded at all.
+
+The fastest way to run the program is by executing:
+```python3 get-image-info.py user.yaml -k -i index.yaml```
+however, this script will use information that has been previously downloaded (kept) and will not provide accurate information.
 
